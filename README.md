@@ -29,6 +29,8 @@ Quick test: copy the files from `example_inputs/` into `ComfyUI/input/` and pres
 - A person didn't change at all: check their line has the word *becomes*.
 - A change didn't land: make it bigger in the scene reference. Don't give red hair to the person in the red dress (the colours mix up); swap the colours instead.
 - Outfits or details drift: try a new Seed.
+- Swapping only some of the people: don't bypass nodes for the others. Leave them unedited in the scene reference and give them a line as they are. Bypassed person or face-photo nodes break the lip-repair group, which ComfyUI checks on every run.
+- "Cannot read properties of undefined (reading 'startsWith')" or a red "5. Lock audio" node: reload a fresh H3_Recast.json without bypasses, and check ComfyUI-H3-NativeAudioLock is in custom_nodes (see Needs; Install Missing can't see it).
 
 What comes from where: motion, hands, lips, accessories (sunglasses, rings, watches) and clothes come from the clip. Faces and bodies come from the scene reference. Want sunglasses? Put them in the scene reference. The caption templates live in the "People (1-3)" subgraph.
 
